@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="铝扣板吊顶尺寸与灯具位置的交互三维预览，可拖动视角、切换方案和检视接水托盘。">
+<meta property="og:title" content="铝扣板吊顶 3D布置预览"><meta property="og:description" content="2.71 × 3.78米房间，顶灯位置比较与接水托盘检查。">
+<title>铝扣板吊顶 3D布置预览</title>
+<style>
+:root{color-scheme:light;--background:#f7f8fa;--card:#fff;--card-foreground:#162b3b;--muted:#dfe5ea;--muted-foreground:#526475;--foreground:#162b3b;--font-size-base:16px}
+*{box-sizing:border-box}html,body{margin:0;background:var(--background);color:var(--foreground);font-family:system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-size:16px;line-height:1.5}
+main{max-width:1050px;margin:auto;padding:20px max(14px,env(safe-area-inset-left)) 24px}
+h1{margin:0 0 4px;font-size:clamp(22px,4vw,30px);font-weight:650;letter-spacing:-.3px}
+p{margin:0;color:#526475}.lead{margin-bottom:16px}.viz-controls,.viz-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.btn{border:1px solid #c6d0db;background:white;color:#193246;border-radius:8px;padding:9px 13px;font:inherit;line-height:1.2;min-height:44px;cursor:pointer}.btn[aria-pressed="true"]{background:#163d63;color:#fff;border-color:#163d63}.btn-ghost{background:transparent;border-color:transparent}.form-check{display:flex;align-items:center;gap:6px;min-height:44px}.form-check-input{width:19px;height:19px;accent-color:#163d63}.form-range{display:block;width:100%;accent-color:#163d63}.text-small{font-size:13px}.text-muted{color:#526475}
+#ceiling-view-3d .ceiling-stage{box-shadow:0 8px 24px #18324914}
+#ceiling-view-3d canvas{height:clamp(320px,57vh,580px)}
+.notes{margin-top:22px;padding:14px 16px;background:white;border:1px solid #dce4ec;border-radius:10px}.notes h2{margin:0 0 8px;font-size:18px}.notes ul{padding-left:20px;margin:0;color:#34495b}.notes li{margin:5px 0}.note{font-size:13px;margin-top:10px}
+@media(max-width:540px){main{padding:12px 12px 20px}.btn{padding:8px 10px;font-size:14px}.viz-controls{justify-content:flex-start!important}.lead{font-size:14px;margin-bottom:12px}.form-check{font-size:14px}.notes{padding:12px}.ceiling-hint{font-size:11px!important}}
+</style></head><body><main><h1>铝扣板吊顶 3D布置预览</h1><p class="lead">2710 × 3780 mm · 300 × 600 mm扣板 · 两盏48W顶灯</p>
+<div id="ceiling-view-3d">
+  <div class="viz-controls" style="justify-content:space-between;gap:8px;margin-bottom:8px">
+    <div class="viz-row" aria-label="灯具布局">
+      <button class="btn" type="button" data-layout="A" aria-pressed="false">方案 A</button>
+      <button class="btn" type="button" data-layout="B" aria-pressed="true">方案 B · 推荐</button>
+    </div>
+    <div class="viz-row">
+      <button class="btn" type="button" data-mode="room" aria-pressed="true">室内漫游</button>
+      <button class="btn" type="button" data-mode="plan" aria-pressed="false">俯视模型</button>
+      <button class="btn btn-ghost" type="button" data-reset>复位</button>
+    </div>
+  </div>
+  <div class="ceiling-stage">
+    <canvas role="img" aria-label="按比例建模的三维吊顶房间，可拖动改变视角"></canvas>
+    <div class="ceiling-hint">拖动旋转 · 滚轮或按钮缩放</div>
+  </div>
+  <div class="viz-controls" style="margin-top:10px;gap:12px">
+    <label class="form-check form-switch"><input class="form-check-input" type="checkbox" data-lamp="0" checked><span class="form-check-label">48W 顶灯1</span></label>
+    <label class="form-check form-switch"><input class="form-check-input" type="checkbox" data-lamp="1" checked><span class="form-check-label">48W 顶灯2</span></label>
+    <label class="form-check form-switch"><input class="form-check-input" type="checkbox" data-strip checked><span class="form-check-label">四周灯带</span></label>
+    <label class="form-check form-switch"><input class="form-check-input" type="checkbox" data-tray><span class="form-check-label">显示接水托盘</span></label>
+  </div>
+  <div class="viz-row" style="margin-top:10px;gap:8px">
+    <label class="form-label" style="flex:1;min-width:120px">沿房间移动 <input class="form-range" data-position type="range" min="0.35" max="3.43" step="0.02" value="0.65"></label>
+    <button class="btn" type="button" data-back>后退</button><button class="btn" type="button" data-forward>前进</button>
+    <button class="btn" type="button" data-up>向上看</button><button class="btn" type="button" data-zoom-out>缩小</button><button class="btn" type="button" data-zoom-in>放大</button>
+  </div>
+  <div class="text-small text-muted" style="margin-top:6px" aria-live="polite" data-caption>2710 × 3780 mm · 净高约2530 mm · 300 × 600 mm 扣板</div>
+</div>
+<style>
+#ceiling-view-3d .ceiling-stage {position:relative;overflow:hidden;background:var(--muted);border-radius:9px;}
+#ceiling-view-3d canvas {display:block;width:100%;height:clamp(340px,65vw,510px);touch-action:none;cursor:grab;outline:none;}
+#ceiling-view-3d canvas:active {cursor:grabbing;}
+#ceiling-view-3d .ceiling-hint {position:absolute;bottom:9px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:5px 10px;border-radius:14px;background:var(--card);color:var(--card-foreground);font-size:12px;pointer-events:none;opacity:.92;}
+</style>
+<script>
+(()=>{
+  const root=document.getElementById('ceiling-view-3d'); if(!root)return;
+  const canvas=root.querySelector('canvas'),ctx=canvas.getContext('2d'); if(!ctx)return;
+  const W=2.710,L=3.780,H=2.530,band=.020;
+  const xs=[.020,.305,.605,.905,1.205,1.505,1.805,2.105,2.405,2.690];
+  const zs=[.020,.390,.990,1.590,2.190,2.790,3.390,3.760];
+  let layout='B',mode='room',lights=[true,true],strip=true,tray=false;
+  let pos=[W/2,1.42,.65],yaw=.05,pitch=.83,fov=85,orbitYaw=.55,orbitPitch=.95,orbitDistance=6.4;
+  let cw=0,ch=0,drag=null;
+  const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,k)=>a.map(v=>v*k),dot=(a,b)=>a.reduce((n,v,i)=>n+v*b[i],0);
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const normalize=a=>mul(a,1/Math.hypot(...a));
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const lampXY=()=>layout==='A'?[[.605,.990],[1.805,2.190]]:[[.905,.990],[1.505,2.190]];
+  let camera,right,up,forward,focal;
+  function projectCam(v){let d=sub(v,camera);return[dot(d,right),dot(d,up),dot(d,forward)];}
+  function screen(v){return[cw/2+focal*v[0]/v[2],ch/2-focal*v[1]/v[2]];}
+  function clip(vs){let out=[];for(let i=0;i<vs.length;i++){let a=vs[i],b=vs[(i+1)%vs.length],aa=a[2]>=.035,bb=b[2]>=.035;if(aa)out.push(a);if(aa!==bb){let t=(.035-a[2])/(b[2]-a[2]);out.push(a.map((x,j)=>x+(b[j]-x)*t));}}return out;}
+  function shape(vs,fill,stroke=null,width=1){let p=clip(vs.map(projectCam));if(p.length<3)return;ctx.beginPath();p.map(screen).forEach((v,i)=>i?ctx.lineTo(...v):ctx.moveTo(...v));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
+  function line3(a,b,color,width=1,dash=[]){let p=projectCam(a),q=projectCam(b);if(p[2]<.035&&q[2]<.035)return;if(p[2]<.035){let t=(.035-p[2])/(q[2]-p[2]);p=p.map((x,i)=>x+t*(q[i]-x));}else if(q[2]<.035){let t=(.035-q[2])/(p[2]-q[2]);q=q.map((x,i)=>x+t*(p[i]-x));}ctx.beginPath();ctx.moveTo(...screen(p));ctx.lineTo(...screen(q));ctx.setLineDash(dash);ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke();ctx.setLineDash([]);}
+  const flat=(x,z,w,l,y=H)=>[[x,y,z],[x+w,y,z],[x+w,y,z+l],[x,y,z+l]];
+  function rgb(r,g,b){return 'rgb('+[r,g,b].map(x=>Math.round(clamp(x,0,255))).join(',')+')';}
+  function draw(){
+    const dpr=Math.min(devicePixelRatio||1,2);let b=canvas.getBoundingClientRect();if(b.width<2||b.height<2)return;
+    cw=b.width;ch=b.height;let ww=Math.round(cw*dpr),hh=Math.round(ch*dpr);if(canvas.width!==ww||canvas.height!==hh){canvas.width=ww;canvas.height=hh;}
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,cw,ch);
+    const theme=getComputedStyle(root).getPropertyValue('--muted').trim();ctx.fillStyle=theme||'#e7e9ec';ctx.fillRect(0,0,cw,ch);
+    if(mode==='room') {camera=pos;forward=[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)];right=[Math.cos(yaw),0,-Math.sin(yaw)];up=cross(forward,right);}
+    else {const target=[W/2,H,L/2];camera=add(target,[Math.sin(orbitYaw)*Math.cos(orbitPitch)*orbitDistance,Math.sin(orbitPitch)*orbitDistance,Math.cos(orbitYaw)*Math.cos(orbitPitch)*orbitDistance]);forward=normalize(sub(target,camera));right=normalize(cross([0,1,0],forward));up=cross(forward,right);}
+    focal=ch/2/Math.tan((mode==='room'?fov:47)*Math.PI/360);
+    const active=lights.filter(Boolean).length,base=active?196+active*13:strip?139:72;
+    if(mode==='room'){
+      // Interior surfaces are rendered as shaded bands of diffuse plaster, illuminated by the perimeter.
+      shape(flat(0,0,W,L,0),rgb(base-45,base-43,base-42));
+      for(let i=0;i<22;i++){let a=i*H/22,b=(i+1)*H/22;let glow=strip?34*Math.pow(b/H,6):0;let v=base-21+24*b/H+glow;
+        shape([[0,a,0],[0,a,L],[0,b,L],[0,b,0]],rgb(v-4,v-6,v-10));
+        shape([[W,a,L],[W,a,0],[W,b,0],[W,b,L]],rgb(v+3,v+1,v-4));
+        shape([[0,a,0],[W,a,0],[W,b,0],[0,b,0]],rgb(v+4,v+2,v-3));
+        shape([[W,a,L],[0,a,L],[0,b,L],[W,b,L]],rgb(v-1,v-3,v-7));
+      }
+      for(const x of [0,W])line3([x,.018,0],[x,.018,L],rgb(base-65,base-65,base-65),1);
+      for(const z of [0,L])line3([0,.018,z],[W,.018,z],rgb(base-65,base-65,base-65),1);
+    }
+    // The ceiling uses exact nominal grid coordinates and 20 mm perimeter allowance.
+    shape(flat(0,0,W,L),rgb(base-34,base-35,base-39));
+    const ls=lampXY(),gap=.0024;
+    for(let i=0;i<xs.length-1;i++)for(let j=0;j<zs.length-1;j++){
+      let x=xs[i],z=zs[j],w=xs[i+1]-x,l=zs[j+1]-z;
+      let id=ls.findIndex(p=>Math.abs(p[0]-x)<.0001&&Math.abs(p[1]-z)<.0001);
+      let v=base+10+((i*7+j*3)%5-2)*1.1;
+      if(mode==='plan')v=225+((i*7+j*3)%5-2)*1.3;
+      if(id>=0){shape(flat(x+gap,z+gap,w-gap*2,l-gap*2),lights[id]?'#ffffff':rgb(v-27,v-22,v-15));
+        // Slim panel trim, modeled as fine edge lines.
+        let corners=flat(x+gap,z+gap,w-gap*2,l-gap*2);for(let k=0;k<4;k++)line3(corners[k],corners[(k+1)%4],lights[id]?'rgba(245,251,255,.95)':'#aeb6bf',1.1);
+      }else shape(flat(x+gap,z+gap,w-2*gap,l-2*gap),rgb(v+1,v,v-2));
+    }
+    // A perimeter strip stays in the exact 20 mm allowance; glow is pictorial, not a photometric simulation.
+    let strips=[[0,0,W,band],[0,L-band,W,band],[0,band,band,L-2*band],[W-band,band,band,L-2*band]];
+    for(const s of strips)shape(flat(...s),strip?'#ffe4a0':rgb(base-55,base-54,base-49));
+    if(strip&&mode==='room'){
+      const edges=[[[.01,H,.01],[W-.01,H,.01]],[[.01,H,L-.01],[W-.01,H,L-.01]],[[.01,H,.01],[.01,H,L-.01]],[[W-.01,H,.01],[W-.01,H,L-.01]]];
+      ctx.save();ctx.shadowColor='#ffc565';ctx.shadowBlur=13;for(const e of edges)line3(e[0],e[1],'rgba(255,224,157,.85)',3.1);ctx.restore();
+    }
+    if(tray){if(mode==='room'){const tt=flat(1.360,.700,1.200,1.100,H-.001);shape(tt,'rgba(200,58,50,.08)');for(let i=0;i<4;i++)line3(tt[i],tt[(i+1)%4],'#dc5149',2.2,[8,5]);}else{const ht=H+.05;const outer=flat(1.36,.70,1.20,1.10,ht+.035);const bottom=flat(1.38,.72,1.16,1.06,ht);shape(outer,'#9fb8c3','#365b6a',1.7);shape(bottom,'#b8d1d9','#4f7282',1.1);for(let i=0;i<4;i++){let j=(i+1)%4;shape([outer[i],outer[j],bottom[j],bottom[i]],i%2?'#7e9fad':'#92b1be','#527484',.7);}for(let i=0;i<4;i++)line3(outer[i],outer[(i+1)%4],'#355969',1.8);}}
+    if(mode==='plan'){
+      // Render the edge depth visible in the inspection model.
+      for(const [a,b] of [[[0,H,0],[W,H,0]],[[W,H,0],[W,H,L]],[[W,H,L],[0,H,L]],[[0,H,L],[0,H,0]]])line3(a,b,'#9a9b9a',1.3);
+    }
+  }
+  const sync=()=>{root.querySelector('[data-position]').value=pos[2];root.querySelector('[data-caption]').textContent='2710 × 3780 mm · 净高约2530 mm · 300 × 600 mm 扣板'+(tray?(mode==='room'?' · 红虚线：隐藏托盘投影':' · 实心托盘：俯视可见，坡度及排水口未确认'):'');draw();};
+  function move(step,side=0){if(mode!=='room'){mode='room';setModeButtons();}pos[0]=clamp(pos[0]+Math.sin(yaw)*step+Math.cos(yaw)*side,.18,W-.18);pos[2]=clamp(pos[2]+Math.cos(yaw)*step-Math.sin(yaw)*side,.18,L-.18);sync();}
+  function setModeButtons(){root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));}
+  root.querySelectorAll('[data-layout]').forEach(b=>b.addEventListener('click',()=>{layout=b.dataset.layout;root.querySelectorAll('[data-layout]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===layout)));draw();}));
+  root.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;if(mode==='plan'){tray=true;root.querySelector('[data-tray]').checked=true;}setModeButtons();sync();}));
+  root.querySelectorAll('[data-lamp]').forEach(b=>b.addEventListener('change',()=>{lights[Number(b.dataset.lamp)]=b.checked;draw();}));
+  root.querySelector('[data-strip]').addEventListener('change',e=>{strip=e.target.checked;draw();});
+  root.querySelector('[data-tray]').addEventListener('change',e=>{tray=e.target.checked;sync();});
+  root.querySelector('[data-position]').addEventListener('input',e=>{mode='room';pos[2]=+e.target.value;setModeButtons();draw();});
+  root.querySelector('[data-reset]').addEventListener('click',()=>{pos=[W/2,1.42,.65];yaw=.05;pitch=.83;fov=85;orbitYaw=.55;orbitPitch=.95;orbitDistance=6.4;sync();});
+  root.querySelector('[data-forward]').addEventListener('click',()=>move(.28));root.querySelector('[data-back]').addEventListener('click',()=>move(-.28));
+  root.querySelector('[data-up]').addEventListener('click',()=>{mode='room';pitch=1.35;setModeButtons();draw();});
+  root.querySelector('[data-zoom-in]').addEventListener('click',()=>{if(mode==='room')fov=clamp(fov-8,42,110);else orbitDistance=clamp(orbitDistance-.6,4,10);draw();});root.querySelector('[data-zoom-out]').addEventListener('click',()=>{if(mode==='room')fov=clamp(fov+8,42,110);else orbitDistance=clamp(orbitDistance+.6,4,10);draw();});
+  canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});
+  canvas.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag=[e.clientX,e.clientY];if(mode==='room'){yaw-=dx*.006;pitch=clamp(pitch+dy*.006,-1.4,1.54);}else{orbitYaw-=dx*.007;orbitPitch=clamp(orbitPitch+dy*.007,.12,1.55);}draw();});
+  for(const n of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(n,()=>drag=null);
+  canvas.addEventListener('wheel',e=>{e.preventDefault();if(mode==='room')fov=clamp(fov+e.deltaY*.04,42,110);else orbitDistance=clamp(orbitDistance+e.deltaY*.006,4,10);draw();},{passive:false});
+  root.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const m={ArrowUp:[.15,0],ArrowDown:[-.15,0],ArrowLeft:[0,-.15],ArrowRight:[0,.15]}[e.key];if(m){e.preventDefault();move(...m);}});
+  if(typeof ResizeObserver!=='undefined')new ResizeObserver(draw).observe(canvas);else window.addEventListener('resize',draw);draw();
+})();
+</script>
+<section class="notes"><h2>设计与施工复核</h2><ul><li>横向排版：20 + 285 + 7×300 + 285 + 20 = 2710 mm；纵向：20 + 370 + 5×600 + 370 + 20 = 3780 mm。</li><li>方案B：两顶灯中心横向间距600 mm、纵向间距1200 mm；均避开托盘投影。</li><li>托盘1200 × 1100 mm，距右墙150 mm、距上墙暂取700 mm；原顶至托盘最低处约100 mm。</li><li>吊顶下降150 mm、灯槽占宽20 mm暂定。龙骨、排水及检修空间须现场复核；托盘坡度方向尚未确认。</li></ul><p class="note">模型按名义尺寸绘制；墙面与光效仅为模拟，不替代实测或最终施工图。</p></section></main></body></html>
