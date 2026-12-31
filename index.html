@@ -1,144 +1,246 @@
 <!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="铝扣板吊顶尺寸与灯具位置的交互三维预览，可拖动视角、切换方案和检视接水托盘。">
-<meta property="og:title" content="铝扣板吊顶 3D布置预览"><meta property="og:description" content="2.71 × 3.78米房间，顶灯位置比较与接水托盘检查。">
-<title>铝扣板吊顶 3D布置预览</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>卧室三维布局 V23 · 开放衣区</title>
 <style>
-:root{color-scheme:light;--background:#f7f8fa;--card:#fff;--card-foreground:#162b3b;--muted:#dfe5ea;--muted-foreground:#526475;--foreground:#162b3b;--font-size-base:16px}
-*{box-sizing:border-box}html,body{margin:0;background:var(--background);color:var(--foreground);font-family:system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-size:16px;line-height:1.5}
-main{max-width:1050px;margin:auto;padding:20px max(14px,env(safe-area-inset-left)) 24px}
-h1{margin:0 0 4px;font-size:clamp(22px,4vw,30px);font-weight:650;letter-spacing:-.3px}
-p{margin:0;color:#526475}.lead{margin-bottom:16px}.viz-controls,.viz-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.btn{border:1px solid #c6d0db;background:white;color:#193246;border-radius:8px;padding:9px 13px;font:inherit;line-height:1.2;min-height:44px;cursor:pointer}.btn[aria-pressed="true"]{background:#163d63;color:#fff;border-color:#163d63}.btn-ghost{background:transparent;border-color:transparent}.form-check{display:flex;align-items:center;gap:6px;min-height:44px}.form-check-input{width:19px;height:19px;accent-color:#163d63}.form-range{display:block;width:100%;accent-color:#163d63}.text-small{font-size:13px}.text-muted{color:#526475}
-#ceiling-view-3d .ceiling-stage{box-shadow:0 8px 24px #18324914}
-#ceiling-view-3d canvas{height:clamp(320px,57vh,580px)}
-.notes{margin-top:22px;padding:14px 16px;background:white;border:1px solid #dce4ec;border-radius:10px}.notes h2{margin:0 0 8px;font-size:18px}.notes ul{padding-left:20px;margin:0;color:#34495b}.notes li{margin:5px 0}.note{font-size:13px;margin-top:10px}
-@media(max-width:540px){main{padding:12px 12px 20px}.btn{padding:8px 10px;font-size:14px}.viz-controls{justify-content:flex-start!important}.lead{font-size:14px;margin-bottom:12px}.form-check{font-size:14px}.notes{padding:12px}.ceiling-hint{font-size:11px!important}}
-</style></head><body><main><h1>铝扣板吊顶 3D布置预览</h1><p class="lead">2710 × 3780 mm · 300 × 600 mm扣板 · 两盏48W顶灯</p>
-<div id="ceiling-view-3d">
-  <div class="viz-controls" style="justify-content:space-between;gap:8px;margin-bottom:8px">
-    <div class="viz-row" aria-label="灯具布局">
-      <button class="btn" type="button" data-layout="A" aria-pressed="false">方案 A</button>
-      <button class="btn" type="button" data-layout="B" aria-pressed="true">方案 B · 推荐</button>
-    </div>
-    <div class="viz-row">
-      <button class="btn" type="button" data-mode="room" aria-pressed="true">室内漫游</button>
-      <button class="btn" type="button" data-mode="plan" aria-pressed="false">俯视模型</button>
-      <button class="btn btn-ghost" type="button" data-reset>复位</button>
-    </div>
-  </div>
-  <div class="ceiling-stage">
-    <canvas role="img" aria-label="按比例建模的三维吊顶房间，可拖动改变视角"></canvas>
-    <div class="ceiling-hint">拖动旋转 · 滚轮或按钮缩放</div>
-  </div>
-  <div class="viz-controls" style="margin-top:10px;gap:12px">
-    <label class="form-check form-switch"><input class="form-check-input" type="checkbox" data-lamp="0" checked><span class="form-check-label">48W 顶灯1</span></label>
-    <label class="form-check form-switch"><input class="form-check-input" type="checkbox" data-lamp="1" checked><span class="form-check-label">48W 顶灯2</span></label>
-    <label class="form-check form-switch"><input class="form-check-input" type="checkbox" data-strip checked><span class="form-check-label">四周灯带</span></label>
-    <label class="form-check form-switch"><input class="form-check-input" type="checkbox" data-tray><span class="form-check-label">显示接水托盘</span></label>
-  </div>
-  <div class="viz-row" style="margin-top:10px;gap:8px">
-    <label class="form-label" style="flex:1;min-width:120px">沿房间移动 <input class="form-range" data-position type="range" min="0.35" max="3.43" step="0.02" value="0.65"></label>
-    <button class="btn" type="button" data-back>后退</button><button class="btn" type="button" data-forward>前进</button>
-    <button class="btn" type="button" data-up>向上看</button><button class="btn" type="button" data-zoom-out>缩小</button><button class="btn" type="button" data-zoom-in>放大</button>
-  </div>
-  <div class="text-small text-muted" style="margin-top:6px" aria-live="polite" data-caption>2710 × 3780 mm · 净高约2530 mm · 300 × 600 mm 扣板</div>
+*{box-sizing:border-box}body{font:15px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;background:#f6f7f5;color:#25312b;margin:0;padding:16px}main{max-width:1100px;margin:auto}h1{font-size:22px;margin:0 0 8px}p{line-height:1.55}nav,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}button{border:1px solid #aebcb5;background:white;border-radius:8px;padding:9px 15px;font:inherit;cursor:pointer}button:hover{background:#e7f1eb}canvas{display:block;width:100%;height:min(67vw,540px);min-height:340px;background:white;border:1px solid #d9ded9;border-radius:12px;touch-action:none;cursor:grab}label{display:inline-flex;align-items:center;gap:5px;font-size:14px;padding:4px}input[type=range]{width:145px}input{accent-color:#337767}.note{color:#58655d;font-size:13px}.key{display:inline-block;margin:3px;padding:4px 8px;background:#e9e9e3;border-radius:6px}.warn{color:#815e38}
+</style></head><body><main>
+<h1>卧室 3D　·　上下分层防尘帘　V23</h1>
+<style>button[data-view=focus]{background:#23594e;color:white}canvas{background:linear-gradient(#eef3f1,#fff);height:min(63vh,640px)}button{padding:7px 10px}.tools{gap:6px} @media(max-width:600px){body{padding:8px}canvas{height:47vh}nav{gap:4px}button{font-size:13px}}</style>
+拖动旋转 · 选择「斜视」查看全屋 · 离线可用<nav><button data-view="focus">衣区近看</button><button data-view="win">窗框</button><button data-view="angle">斜视</button><button data-view="front">床尾正视</button><button data-view="side">侧视</button><button data-view="top">俯视</button><button data-view="ac">看空调</button></nav><canvas id="scene" aria-label="卧室可旋转三维模型，开放挂衣区，左侧两个大抽屉、右侧床下两个、单级踏步内两个"></canvas>
+<div class="tools"><label>上帘开度 <input id="upper" type="range" min="0" max="100" value="0"><output id="pct"></output></label><label>下帘开度 <input id="bottomShade" type="range" min="0" max="100" value="0"><output id="bp"></output></label><label><input id="lower" type="checkbox">推出短衣架</label><label><input id="shade" type="checkbox">合上窗帘</label><label><input id="bare" type="checkbox">只看衣区骨架</label><label><input id="marks" type="checkbox">标注</label></div>
+<p class="note">上下帘以 85 cm 隔板为界，分别向右收拢。推出短衣架自动打开下帘，合下帘时衣架归位。床侧另设直轨短帘，随上帘向窗边收拢，帘底高出床面 5 cm。轨道和收帘宽度为示意。</p>
+<p style="background:#e2ede9;padding:10px;border-radius:8px;line-height:1.6"><b>现有照明</b>　吊顶四周已装一圈隐藏灯带，保留原样。沿用语音控制「小牛开灯」「小牛关灯」。踏步不加感应灯。</p><div class="tools"><label><input id="ac" type="checkbox" checked>大金壁挂机</label></div><p class="note">与长短衣柜同墙，往房门方向。中心距窗墙 250 cm，底边离地 200 cm。暂用宽 85、高 30、厚 22 cm 占位，具体尺寸、顶部净距、管线和排水待按机型及现场复核。</p>
+<div class="tools"><label><input id="cab" type="checkbox" checked>床头吊柜 291×40×50 cm</label><label><input id="desk" type="checkbox" checked>移动桌 100×40 cm</label><label>桌高 <input id="lift" type="range" min="75" max="120" value="75"><output id="cm"></output></label><label><input id="away" type="checkbox">移开书桌</label></div>
+<div class="tools"><label><input type="checkbox" id="basket" checked>拉下靠门置物篮</label><span id="basketInfo"></span></div><div id="area" style="background:#e2ede9;padding:10px;border-radius:8px;line-height:1.6"></div>
+<p class="note">下拉篮暂按宽 40、深 30、高 12 cm，距床边 126 cm。收起后仅留 180 cm，留意碰头。移桌前先收篮，尺寸和五金待核。窗顶距顶 18 cm，窗台高 45 cm，进深 40 cm，靠窗栏杆及间隙暂占 5 cm，净深约 35 cm。栏杆顶离地 90 cm，高出床面 25 cm，仅示意。吊柜距全开门扇 10 cm。拉左抽自动移桌。面积按收合家具外廓计算，含通道和门扇活动区，未计椅子。吊柜底距床面 130 cm，墙体承重与固定待核。升降及脚轮为设计示意。</p>
+
+<div class="tools">
+<label>左右 <input id="yaw" type="range" min="-180" max="180" value="-47"><span id="yaw-value"></span></label>
+<label>俯仰 <input id="pitch" type="range" min="8" max="89" value="18"><span id="pitch-value"></span></label>
+<label><input id="walls" type="checkbox" checked>自动隐藏近侧墙</label>
 </div>
-<style>
-#ceiling-view-3d .ceiling-stage {position:relative;overflow:hidden;background:var(--muted);border-radius:9px;}
-#ceiling-view-3d canvas {display:block;width:100%;height:clamp(340px,65vw,510px);touch-action:none;cursor:grab;outline:none;}
-#ceiling-view-3d canvas:active {cursor:grabbing;}
-#ceiling-view-3d .ceiling-hint {position:absolute;bottom:9px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:5px 10px;border-radius:14px;background:var(--card);color:var(--card-foreground);font-size:12px;pointer-events:none;opacity:.92;}
-</style>
+<div class="tools">
+<label><input id="hatch" type="checkbox">掀开内侧600毫米仓盖（床垫移开）</label>
+<label><input id="left" type="checkbox">拉出左边2个大抽屉 540 mm</label>
+<label>衣柜沿床侧长度 <select id="depth"><option value="1200">1200 mm · 与床齐平</option><option value="1500">1500 mm · 与踏步齐平</option><option value="1040">1040 mm · 原方案</option></select></label>
+<label><input id="right" type="checkbox">拉出右上床下2抽 540 mm</label><label><input id="step" type="checkbox">拉出踏步内2抽 850 mm</label>
+
+
+</div><section style="background:#e2ede9;padding:12px;border-radius:8px;line-height:1.7;margin:10px 0"><strong>踏步双抽 · 靠书桌的一只做双层数码收纳</strong><br>上层用可前后滑动、可整盘取出的浅托盘，配可调隔板，分格放鼠标、耳机、充电器、线材和移动硬盘。<br>下层前部留整格，平放笔记本电脑、iPad、文件和书。后部放备用配件。托盘推到后面时，应能直接取出电脑。<br><small>定制前量好电脑长宽，核对抽屉净尺寸和托盘行程。模型外廓约 52.5 × 85 × 24.8 厘米。电脑取出后再充电。另一只抽屉保持原样。</small></section>
+<p><span class="key">左：两个通高储物抽屉</span><span class="key">右：床下2抽＋踏步2抽 · 单级高300、深300 mm</span><span class="key">床内600：上翻</span></p>
+<p class="note">尺寸：房间2710×3780×2450mm；床2100×1200mm，右侧含踏步总深1500mm，床架高500mm，床垫150mm；右侧留缝20 mm，衣区宽590mm。暂不设计原先床旁的白色柜子。结构为方案示意，板厚、滑轨、受力和开启净距需施工前复核。</p>
 <script>
 (()=>{
-  const root=document.getElementById('ceiling-view-3d'); if(!root)return;
-  const canvas=root.querySelector('canvas'),ctx=canvas.getContext('2d'); if(!ctx)return;
-  const W=2.710,L=3.780,H=2.530,band=.020;
-  const xs=[.020,.305,.605,.905,1.205,1.505,1.805,2.105,2.405,2.690];
-  const zs=[.020,.390,.990,1.590,2.190,2.790,3.390,3.760];
-  let layout='B',mode='room',lights=[true,true],strip=true,tray=false;
-  let pos=[W/2,1.42,.65],yaw=.05,pitch=.83,fov=85,orbitYaw=.55,orbitPitch=.95,orbitDistance=6.4;
-  let cw=0,ch=0,drag=null;
-  const add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,k)=>a.map(v=>v*k),dot=(a,b)=>a.reduce((n,v,i)=>n+v*b[i],0);
-  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-  const normalize=a=>mul(a,1/Math.hypot(...a));
-  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
-  const lampXY=()=>layout==='A'?[[.605,.990],[1.805,2.190]]:[[.905,.990],[1.505,2.190]];
-  let camera,right,up,forward,focal;
-  function projectCam(v){let d=sub(v,camera);return[dot(d,right),dot(d,up),dot(d,forward)];}
-  function screen(v){return[cw/2+focal*v[0]/v[2],ch/2-focal*v[1]/v[2]];}
-  function clip(vs){let out=[];for(let i=0;i<vs.length;i++){let a=vs[i],b=vs[(i+1)%vs.length],aa=a[2]>=.035,bb=b[2]>=.035;if(aa)out.push(a);if(aa!==bb){let t=(.035-a[2])/(b[2]-a[2]);out.push(a.map((x,j)=>x+(b[j]-x)*t));}}return out;}
-  function shape(vs,fill,stroke=null,width=1){let p=clip(vs.map(projectCam));if(p.length<3)return;ctx.beginPath();p.map(screen).forEach((v,i)=>i?ctx.lineTo(...v):ctx.moveTo(...v));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
-  function line3(a,b,color,width=1,dash=[]){let p=projectCam(a),q=projectCam(b);if(p[2]<.035&&q[2]<.035)return;if(p[2]<.035){let t=(.035-p[2])/(q[2]-p[2]);p=p.map((x,i)=>x+t*(q[i]-x));}else if(q[2]<.035){let t=(.035-q[2])/(p[2]-q[2]);q=q.map((x,i)=>x+t*(p[i]-x));}ctx.beginPath();ctx.moveTo(...screen(p));ctx.lineTo(...screen(q));ctx.setLineDash(dash);ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke();ctx.setLineDash([]);}
-  const flat=(x,z,w,l,y=H)=>[[x,y,z],[x+w,y,z],[x+w,y,z+l],[x,y,z+l]];
-  function rgb(r,g,b){return 'rgb('+[r,g,b].map(x=>Math.round(clamp(x,0,255))).join(',')+')';}
-  function draw(){
-    const dpr=Math.min(devicePixelRatio||1,2);let b=canvas.getBoundingClientRect();if(b.width<2||b.height<2)return;
-    cw=b.width;ch=b.height;let ww=Math.round(cw*dpr),hh=Math.round(ch*dpr);if(canvas.width!==ww||canvas.height!==hh){canvas.width=ww;canvas.height=hh;}
-    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,cw,ch);
-    const theme=getComputedStyle(root).getPropertyValue('--muted').trim();ctx.fillStyle=theme||'#e7e9ec';ctx.fillRect(0,0,cw,ch);
-    if(mode==='room') {camera=pos;forward=[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)];right=[Math.cos(yaw),0,-Math.sin(yaw)];up=cross(forward,right);}
-    else {const target=[W/2,H,L/2];camera=add(target,[Math.sin(orbitYaw)*Math.cos(orbitPitch)*orbitDistance,Math.sin(orbitPitch)*orbitDistance,Math.cos(orbitYaw)*Math.cos(orbitPitch)*orbitDistance]);forward=normalize(sub(target,camera));right=normalize(cross([0,1,0],forward));up=cross(forward,right);}
-    focal=ch/2/Math.tan((mode==='room'?fov:47)*Math.PI/360);
-    const active=lights.filter(Boolean).length,base=active?196+active*13:strip?139:72;
-    if(mode==='room'){
-      // Interior surfaces are rendered as shaded bands of diffuse plaster, illuminated by the perimeter.
-      shape(flat(0,0,W,L,0),rgb(base-45,base-43,base-42));
-      for(let i=0;i<22;i++){let a=i*H/22,b=(i+1)*H/22;let glow=strip?34*Math.pow(b/H,6):0;let v=base-21+24*b/H+glow;
-        shape([[0,a,0],[0,a,L],[0,b,L],[0,b,0]],rgb(v-4,v-6,v-10));
-        shape([[W,a,L],[W,a,0],[W,b,0],[W,b,L]],rgb(v+3,v+1,v-4));
-        shape([[0,a,0],[W,a,0],[W,b,0],[0,b,0]],rgb(v+4,v+2,v-3));
-        shape([[W,a,L],[0,a,L],[0,b,L],[W,b,L]],rgb(v-1,v-3,v-7));
-      }
-      for(const x of [0,W])line3([x,.018,0],[x,.018,L],rgb(base-65,base-65,base-65),1);
-      for(const z of [0,L])line3([0,.018,z],[W,.018,z],rgb(base-65,base-65,base-65),1);
-    }
-    // The ceiling uses exact nominal grid coordinates and 20 mm perimeter allowance.
-    shape(flat(0,0,W,L),rgb(base-34,base-35,base-39));
-    const ls=lampXY(),gap=.0024;
-    for(let i=0;i<xs.length-1;i++)for(let j=0;j<zs.length-1;j++){
-      let x=xs[i],z=zs[j],w=xs[i+1]-x,l=zs[j+1]-z;
-      let id=ls.findIndex(p=>Math.abs(p[0]-x)<.0001&&Math.abs(p[1]-z)<.0001);
-      let v=base+10+((i*7+j*3)%5-2)*1.1;
-      if(mode==='plan')v=225+((i*7+j*3)%5-2)*1.3;
-      if(id>=0){shape(flat(x+gap,z+gap,w-gap*2,l-gap*2),lights[id]?'#ffffff':rgb(v-27,v-22,v-15));
-        // Slim panel trim, modeled as fine edge lines.
-        let corners=flat(x+gap,z+gap,w-gap*2,l-gap*2);for(let k=0;k<4;k++)line3(corners[k],corners[(k+1)%4],lights[id]?'rgba(245,251,255,.95)':'#aeb6bf',1.1);
-      }else shape(flat(x+gap,z+gap,w-2*gap,l-2*gap),rgb(v+1,v,v-2));
-    }
-    // A perimeter strip stays in the exact 20 mm allowance; glow is pictorial, not a photometric simulation.
-    let strips=[[0,0,W,band],[0,L-band,W,band],[0,band,band,L-2*band],[W-band,band,band,L-2*band]];
-    for(const s of strips)shape(flat(...s),strip?'#ffe4a0':rgb(base-55,base-54,base-49));
-    if(strip&&mode==='room'){
-      const edges=[[[.01,H,.01],[W-.01,H,.01]],[[.01,H,L-.01],[W-.01,H,L-.01]],[[.01,H,.01],[.01,H,L-.01]],[[W-.01,H,.01],[W-.01,H,L-.01]]];
-      ctx.save();ctx.shadowColor='#ffc565';ctx.shadowBlur=13;for(const e of edges)line3(e[0],e[1],'rgba(255,224,157,.85)',3.1);ctx.restore();
-    }
-    if(tray){if(mode==='room'){const tt=flat(1.360,.700,1.200,1.100,H-.001);shape(tt,'rgba(200,58,50,.08)');for(let i=0;i<4;i++)line3(tt[i],tt[(i+1)%4],'#dc5149',2.2,[8,5]);}else{const ht=H+.05;const outer=flat(1.36,.70,1.20,1.10,ht+.035);const bottom=flat(1.38,.72,1.16,1.06,ht);shape(outer,'#9fb8c3','#365b6a',1.7);shape(bottom,'#b8d1d9','#4f7282',1.1);for(let i=0;i<4;i++){let j=(i+1)%4;shape([outer[i],outer[j],bottom[j],bottom[i]],i%2?'#7e9fad':'#92b1be','#527484',.7);}for(let i=0;i<4;i++)line3(outer[i],outer[(i+1)%4],'#355969',1.8);}}
-    if(mode==='plan'){
-      // Render the edge depth visible in the inspection model.
-      for(const [a,b] of [[[0,H,0],[W,H,0]],[[W,H,0],[W,H,L]],[[W,H,L],[0,H,L]],[[0,H,L],[0,H,0]]])line3(a,b,'#9a9b9a',1.3);
-    }
+const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d');
+const names=['ac','basket','desk','cab','lift','away','depth','yaw','pitch','walls','hatch','left','right','step','lower','bottomShade','upper','shade','bare','marks'];
+const s=Object.fromEntries(names.map(k=>[k,document.getElementById(k)]));
+const rad=Math.PI/180,W=2710,D=3780,H=2450;
+let mode='focus';let faces=[],labels=[],layer=0,drag=null;
+const c={wall:'#e1ded7',floor:'#d9c5a9',wood:'#ba9670',wood2:'#dfc4a4',front:'#efe6d8',dark:'#76583d',mattress:'#e2e9e5',pillow:'#f8f8f1',metal:'#788080',glass:'#9fc6d6',cloth:'#8ba5a6',inside:'#a98760',stair:'#d4b18a'};
+function shade(hex,f){const n=parseInt(hex.slice(1),16);return 'rgb('+[n>>16,(n>>8)&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(v*f)))).join(',')+')'}
+function box(x,y,z,w,d,h,col){if(w<=0||d<=0||h<=0)return;
+const v=[[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z],[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]];
+[[[0,3,2,1],[0,0,-1],.81],[[4,5,6,7],[0,0,1],1.08],[[0,1,5,4],[0,-1,0],.91],[[3,7,6,2],[0,1,0],.97],[[0,4,7,3],[-1,0,0],.88],[[1,2,6,5],[1,0,0],.95]].forEach(([ii,n,f])=>faces.push({v:ii.map(i=>v[i]),n,layer,col:shade(col,f)}))}
+function tag(x,y,z,t){labels.push({p:[x,y,z],t})}
+function drawer(x,front,z,w,h,ext,depth){
+const y=front+ext-depth;
+box(x,y,z,w,depth-22,12,c.wood2);
+for(const xx of [x,x+w-12])box(xx,y,z,12,depth-22,h-6,c.wood2);
+box(x,y,z,w,12,h-6,c.wood2);
+box(x,front+ext-22,z,w,22,h,c.front);
+box(x+w/2-55,front+ext-.5,z+h-40,110,.5,14,c.metal);
+}
+
+function room(){
+faces=[];labels=[];layer=0;let a=+s.yaw.value*Math.PI/180,sa=Math.sin(a),ca=Math.cos(a);
+box(0,0,-70,W,D,70,c.floor);
+for(let y=0;y<D;y+=230)box(0,y,0,W,2,1,c.wood2);
+layer=1;
+if(!s.walls.checked||ca>=0){
+box(0,-420,0,850,420,H,c.wall);box(1850,-420,0,W-1850,420,H,c.wall);
+box(850,-420,0,1000,420,450,c.wall);box(850,-420,2270,1000,420,H-2270,c.wall);
+box(850,-420,450,1000,20,1820,c.glass);
+box(1340,-405,450,20,25,1820,c.metal);box(850,-405,885,1000,25,25,c.metal);
+layer=1.1;box(850,-375,875,1000,25,25,"#384954");for(let q=860;q<=1840;q+=98)box(q,-371,450,12,16,425,"#384954");layer=1.4;
+box(850,-316,2200,1000,22,22,c.metal);
+for(let i=0;i<2;i++){
+box(850+970*i,-328,2180,30,46,60,'#364d50');
+let width=s.shade.checked?500:85;
+for(let j=0;j<14;j++)box(850+i*(1000-width)+j*width/14,-296+j%2*8,465,width/14+1,13,1735,j%2?'#b39e88':'#d4bfa7');
+}
+tag(1350,-290,2300,'窗框内伸缩撑杆');layer=1;
+}
+if(!s.walls.checked||sa>=0)box(-70,0,0,70,D,H,c.wall);
+if(!s.walls.checked||sa<=0)box(W,0,0,70,D,H,c.wall);
+if(!s.walls.checked||ca<=0){box(800,D,0,W-800,65,H,c.wall);box(0,D,2080,800,65,H-2080,c.wall)}
+layer=2;
+// left wall inward-swinging entry door
+box(0,D-770,0,34,770,2020,c.wood2);
+// bed 2100x1200, 500-high plinth; inner/rear half accessible from above
+box(0,0,0,2100,1200,22,c.wood);
+box(0,0,22,22,1200,455,c.wood);
+for(let xx of [989,2078]){
+box(xx,0,22,22,1200,310,c.wood);box(xx,0,392,22,1200,85,c.wood);
+box(xx,0,332,22,240,60,c.wood);box(xx,340,332,22,860,60,c.wood);
+}
+box(0,0,455,2100,22,45,c.wood);
+box(0,590,455,2100,25,45,c.wood);
+if(s.hatch.checked){
+box(20,20,500,2060,35,560,c.wood2);box(140,100,24,750,400,150,c.inside);
+box(1200,100,24,700,400,170,c.inside);
+tag(1050,270,850,'内侧600：掀盖');
+}else box(0,0,478,2100,600,22,c.wood2);
+box(0,600,480,2100,600,20,c.wood2);
+if(!s.hatch.checked){box(0,0,500,2100,1200,150,c.mattress);box(70,85,650,300,1010,65,c.pillow)}
+for(let i=0;i<2;i++){
+drawer(26+i*483,1200,26,476,450,s.left.checked?540:0,540);
+drawer(1016+i*531,1200,310,525,166,s.right.checked?540:0,540);
+drawer(1016+i*531,1500,26,525,248,s.step.checked?850:0,850);
+}
+box(1000,1200,278,1100,300,22,c.stair);
+box(1000,1200,0,1100,300,14,c.stair);
+for(const xx of [1000,2086])box(xx,1200,14,14,300,264,c.stair);
+tag(495,1200+(s.left.checked?540:0),420,'左侧大抽屉 × 2 540 mm');
+tag(1550,1200+(s.right.checked?540:0),435,'床下 × 2 540 mm');
+tag(1550,1500+(s.step.checked?850:0),160,'单级踏步内双抽 · 拉出 850 mm');
+
+const d=+s.depth.value,m='#415b59',b='#b28a63',e=s.lower.checked?d:0;
+layer=2.3;
+box(2120,0,824,590,d,26,c.wood2);
+for(let z of [786,2370]){
+box(2120,0,z,590,30,38,m);box(2680,0,z,30,d,38,m);
+box(2120,0,z,30,d,38,m);box(2120,d-32,z,590,32,38,m);
+}
+box(2120,d-32,0,32,32,2370,m);
+box(2410,50,2200,22,d-140,22,b);
+for(let y of [50,d-110])box(2410,y,2222,22,20,175,m);
+tag(2120,d,1420,'外角落地柱');tag(2140,240,870,'隔板 850 mm');
+if(!s.bare.checked){
+const colors=['#8da5af','#e8d3b3','#b8806a','#66857f','#d5c6bb','#82909e'];
+for(let j=0;j<6;j++){
+let y=150+j*(d-310)/5;
+for(let k=0;k<2;k++){
+let Y=y+k*e,Z=k?735:2200,h=k?505+j%3*38:1000+j%3*95;
+box(2414,Y,Z-72,12,10,74,m);
+box(2270,Y-10,Z-90,300,30,35,b);
+box(2220,Y-18,Z-130,400,46,65,colors[(j+k)%6]);
+box(2240,Y-19,Z-h,360,48,h-130,colors[(j+k)%6]);
+}}
+for(let y of [75,d-80]){
+box(2190,y+e,49,460,26,24,m);box(2410,y+e,70,22,24,677,m);
+for(let x of [2200,2600]){
+box(x+8,y+e,35,14,18,16,m);
+for(let i=-4;i<=4;i++){let h=Math.sqrt(425-i*i*25);box(x+20+i*5,y+e,22-h,5,22,2*h,'#263639')}
+}}
+box(2410,e+75,735,22,d-130,22,m);box(2410,e+75,78,20,d-130,18,m);
+tag(2410,d+e,425,'独立四轮短衣架');
+}
+layer=2.6;
+box(2104,0,2408,14,d,14,b);
+box(2110,d+12,2408,600,14,14,b);
+box(2120,d,830,590,26,20,m);
+const u=s.upper.value/100,v=s.bottomShade.value/100;
+document.getElementById('pct').textContent=s.upper.value+'%';
+document.getElementById('bp').textContent=s.bottomShade.value+'%';
+if(!s.bare.checked){
+function panel(side,span,z,h,n,colors){
+for(let i=0;i<n;i++){
+let w=span/n,r=i%2*6,col=colors[i%2];
+if(side)box(2104+r,i*w,z,9,w+1,h,col);
+else box(2710-span+i*w,d+14+r,z,w+1,9,h,col);
+}}
+panel(true,d-(d-120)*u,700,1708,52,['#86a7a1','#acc6bd']);
+panel(false,600-552*u,850,1558,28,['#86a7a1','#acc6bd']);
+panel(false,590-542*v,12,818,28,['#739992','#9bbab1']);
+}
+layer=2;
+const moved=s.left.checked||s.away.checked,ty=moved?2340:1220,ht=10*Number(s.lift.value);
+document.getElementById('cm').textContent=ht/10+' cm';
+const free=(W*D-2100*1200-1100*300-590*d-(s.desk.checked?400000:0))/1e6;
+document.getElementById('area').textContent='收合时空余地面约 '+free.toFixed(2)+' ㎡'+(s.desk.checked?' · '+(moved?'桌已移开，距全开左抽 60 cm':'桌与床沿留 2 cm')+' · 桌外沿至对墙 '+(D-ty-400)/10+' cm':'')+' · 踏步抽屉全开至对墙 143 cm';
+const down=s.basket.checked, bottom=down?1350:1800;
+document.getElementById('basketInfo').textContent=!s.cab.checked?'吊柜已隐藏':(down?'已拉下':'已收起')+' · 篮底离地 '+bottom/10+' cm'+(moved&&s.desk.checked&&down?' · 桌子在篮下，注意净空':'');
+if(s.cab.checked){
+const bx=50,by=2460,steel='#425b65',rim='#bc6232';
+for(const yy of [by+12,by+364]){
+ box(65,yy,1930,270,24,20,steel);
+ for(const xx of [82,295]){
+  for(let k=0;k<6;k++){
+   const step=(1930-bottom-110)/6;
+   box(xx+k,yy+k,1930-(k+1)*step,22-2*k,22-2*k,step+5,k%2?steel:'#859da4');
   }
-  const sync=()=>{root.querySelector('[data-position]').value=pos[2];root.querySelector('[data-caption]').textContent='2710 × 3780 mm · 净高约2530 mm · 300 × 600 mm 扣板'+(tray?(mode==='room'?' · 红虚线：隐藏托盘投影':' · 实心托盘：俯视可见，坡度及排水口未确认'):'');draw();};
-  function move(step,side=0){if(mode!=='room'){mode='room';setModeButtons();}pos[0]=clamp(pos[0]+Math.sin(yaw)*step+Math.cos(yaw)*side,.18,W-.18);pos[2]=clamp(pos[2]+Math.cos(yaw)*step-Math.sin(yaw)*side,.18,L-.18);sync();}
-  function setModeButtons(){root.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));}
-  root.querySelectorAll('[data-layout]').forEach(b=>b.addEventListener('click',()=>{layout=b.dataset.layout;root.querySelectorAll('[data-layout]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===layout)));draw();}));
-  root.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;if(mode==='plan'){tray=true;root.querySelector('[data-tray]').checked=true;}setModeButtons();sync();}));
-  root.querySelectorAll('[data-lamp]').forEach(b=>b.addEventListener('change',()=>{lights[Number(b.dataset.lamp)]=b.checked;draw();}));
-  root.querySelector('[data-strip]').addEventListener('change',e=>{strip=e.target.checked;draw();});
-  root.querySelector('[data-tray]').addEventListener('change',e=>{tray=e.target.checked;sync();});
-  root.querySelector('[data-position]').addEventListener('input',e=>{mode='room';pos[2]=+e.target.value;setModeButtons();draw();});
-  root.querySelector('[data-reset]').addEventListener('click',()=>{pos=[W/2,1.42,.65];yaw=.05;pitch=.83;fov=85;orbitYaw=.55;orbitPitch=.95;orbitDistance=6.4;sync();});
-  root.querySelector('[data-forward]').addEventListener('click',()=>move(.28));root.querySelector('[data-back]').addEventListener('click',()=>move(-.28));
-  root.querySelector('[data-up]').addEventListener('click',()=>{mode='room';pitch=1.35;setModeButtons();draw();});
-  root.querySelector('[data-zoom-in]').addEventListener('click',()=>{if(mode==='room')fov=clamp(fov-8,42,110);else orbitDistance=clamp(orbitDistance-.6,4,10);draw();});root.querySelector('[data-zoom-out]').addEventListener('click',()=>{if(mode==='room')fov=clamp(fov+8,42,110);else orbitDistance=clamp(orbitDistance+.6,4,10);draw();});
-  canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});
-  canvas.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag=[e.clientX,e.clientY];if(mode==='room'){yaw-=dx*.006;pitch=clamp(pitch+dy*.006,-1.4,1.54);}else{orbitYaw-=dx*.007;orbitPitch=clamp(orbitPitch+dy*.007,.12,1.55);}draw();});
-  for(const n of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(n,()=>drag=null);
-  canvas.addEventListener('wheel',e=>{e.preventDefault();if(mode==='room')fov=clamp(fov+e.deltaY*.04,42,110);else orbitDistance=clamp(orbitDistance+e.deltaY*.006,4,10);draw();},{passive:false});
-  root.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const m={ArrowUp:[.15,0],ArrowDown:[-.15,0],ArrowLeft:[0,-.15],ArrowRight:[0,.15]}[e.key];if(m){e.preventDefault();move(...m);}});
-  if(typeof ResizeObserver!=='undefined')new ResizeObserver(draw).observe(canvas);else window.addEventListener('resize',draw);draw();
+ }
+}
+box(bx,by,bottom,300,400,14,steel);
+for(const xx of [bx,bx+290]){
+ box(xx,by,bottom+106,10,400,14,rim);
+ for(let j=0;j<=390;j+=39)box(xx,by+j,bottom+14,8,8,92,steel);
+}
+for(const yy of [by,by+390]){
+ box(bx,yy,bottom+106,300,10,14,rim);
+ for(let j=0;j<=280;j+=35)box(bx+j,yy,bottom+14,8,8,92,steel);
+}
+tag(350,2660,bottom+50,down?'下拉篮 · 展开':'下拉篮 · 收起');
+const end=D-770-100;
+box(0,0,H-500,380,end,500,c.wood);
+for(let i=0;i<6;i++){box(380,2+i*485,H-498,20,481,494,c.front);box(400,485*i+(i%2?30:427),H-464,6,28,9,c.metal)}
+tag(400,1200,2190,'床头吊柜 291 cm');
+tag(400,end+50,2000,'距全开门扇 10 cm');
+}
+if(s.desk.checked){
+box(0,ty,ht-28,1000,400,28,'#c39a70');
+for(const xx of [65,935]){
+box(xx-24,ty+24,52,48,352,28,'#556765');
+for(const yy of [54,346]){box(xx-16,ty+yy-22,0,32,44,38,'#35423f');box(xx-9,ty+yy-9,38,18,18,14,c.metal)}
+box(xx-29,ty+166,80,58,68,550,'#617770');
+box(xx-23,ty+173,630,46,54,ht-658,'#9cafaa');
+}
+box(65,ty+163,ht-85,870,74,57,'#617770');
+tag(500,ty+250,ht+40,'桌高 '+ht/10+' cm');
+}
+if(s.ac.checked){
+layer=3;
+box(W-196,2075,2000,196,850,300,'#e0e7eb');
+box(W-220,2081,2065,24,838,226,'#ffffff');
+box(W-208,2110,2012,12,780,49,'#263e4c');
+box(W-218,2116,2020,10,768,13,'#c6d6dd');
+box(W-222,2450,2180,2,100,15,'#148bb9');
+box(W-222,2840,2090,2,26,10,'#39ba99');
+tag(W-220,2500,2380,'DAIKIN · 大金壁挂机');
+}
+tag(1080,620,690,'床面650');
+tag(2110,450,570,'留缝 20 mm');
+}
+function draw(){
+let az=+s.yaw.value,el=+s.pitch.value;
+document.getElementById('yaw-value').textContent=az+'°';
+document.getElementById('pitch-value').textContent=el+'°';
+const rect=canvas.getBoundingClientRect(),cw=rect.width,ch=rect.height,dp=Math.min(window.devicePixelRatio||1,2);
+if(cw<20)return;
+canvas.width=Math.round(cw*dp);canvas.height=Math.round(ch*dp);ctx.setTransform(dp,0,0,dp,0,0);ctx.clearRect(0,0,cw,ch);
+room();
+let sa=Math.sin(az*rad),ca=Math.cos(az*rad),se=Math.sin(el*rad),ce=Math.cos(el*rad),dir=[sa*ce,ca*ce,se];
+const proj=([X,Y,Z])=>{let x=X-W/2,y=Y-D/2,z=Z-H/2;return [ca*x-sa*y,se*(sa*x+ca*y)-ce*z,dir[0]*x+dir[1]*y+dir[2]*z]};
+let pts=faces.flatMap(f=>f.v.map(proj));
+if(mode){let p=mode==='win'?[800,1900,-430,20,350,2400]:[1950,2780,0,(s.lower.checked&&!s.bare.checked?2:1)*Number(s.depth.value)+90,0,2490];pts=[];for(let i=0;i<8;i++)pts.push(proj([p[i&1],p[2+(i>>1&1)],p[4+(i>>2)]]))}
+
+const minx=Math.min(...pts.map(v=>v[0])),maxx=Math.max(...pts.map(v=>v[0]));
+const miny=Math.min(...pts.map(v=>v[1])),maxy=Math.max(...pts.map(v=>v[1]));
+const scale=Math.min((cw-32)/(maxx-minx),(ch-32)/(maxy-miny));
+const px=(cw-(minx+maxx)*scale)/2,py=(ch-(miny+maxy)*scale)/2;
+const scr=v=>{const q=proj(v);return [q[0]*scale+px,q[1]*scale+py,q[2]]};
+let visible=faces.filter(f=>f.n[0]*dir[0]+f.n[1]*dir[1]+f.n[2]*dir[2]>0.00001).map(f=>({...f,q:f.v.map(scr)}));
+visible.sort((a,b)=>a.layer-b.layer||(a.q.reduce((s,v)=>s+v[2],0)/a.q.length)-(b.q.reduce((s,v)=>s+v[2],0)/b.q.length));
+for(const f of visible){ctx.beginPath();f.q.forEach((v,i)=>i?ctx.lineTo(v[0],v[1]):ctx.moveTo(v[0],v[1]));ctx.closePath();ctx.fillStyle=f.col;ctx.fill();ctx.strokeStyle='rgba(55,48,37,.20)';ctx.lineWidth=.6;ctx.stroke()}
+if(s.marks.checked&&el<76&&Math.abs(az)<80){ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='12px system-ui,sans-serif';for(const l of labels){const [x,y]=scr(l.p),w=ctx.measureText(l.t).width+12;ctx.fillStyle='rgba(36,33,29,.83)';ctx.fillRect(x-w/2,y-10,w,20);ctx.fillStyle='white';ctx.fillText(l.t,x,y)}}
+}
+s.lower.oninput=()=>{s.bare.checked=false;if(s.lower.checked)s.bottomShade.value=100};
+s.upper.oninput=()=>{s.bare.checked=false};s.bottomShade.oninput=()=>{s.bare.checked=false;if(+s.bottomShade.value<100)s.lower.checked=false};
+names.forEach(n=>s[n].addEventListener('input',draw));
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{mode=['focus','win'].includes(b.dataset.view)?b.dataset.view:'';let v={focus:[-47,18],win:[0,8],ac:[-68,16],front:[0,15],side:[-90,23],top:[0,89],angle:[-32,38]}[b.dataset.view];s.yaw.value=v[0];s.pitch.value=v[1];draw()}));
+canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,+s.yaw.value,+s.pitch.value];canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing'});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;s.yaw.value=((drag[2]+(e.clientX-drag[0])*.6+180)%360+360)%360-180;s.pitch.value=Math.max(8,Math.min(89,drag[3]+(e.clientY-drag[1])*.35));draw()});
+canvas.addEventListener('pointerup',()=>{drag=null;canvas.style.cursor='grab'});
+canvas.addEventListener('pointercancel',()=>{drag=null;canvas.style.cursor='grab'});
+window.addEventListener('resize',draw);draw();
 })();
-</script>
-<section class="notes"><h2>设计与施工复核</h2><ul><li>横向排版：20 + 285 + 7×300 + 285 + 20 = 2710 mm；纵向：20 + 370 + 5×600 + 370 + 20 = 3780 mm。</li><li>方案B：两顶灯中心横向间距600 mm、纵向间距1200 mm；均避开托盘投影。</li><li>托盘1200 × 1100 mm，距右墙150 mm、距上墙暂取700 mm；原顶至托盘最低处约100 mm。</li><li>吊顶下降150 mm、灯槽占宽20 mm暂定。龙骨、排水及检修空间须现场复核；托盘坡度方向尚未确认。</li></ul><p class="note">模型按名义尺寸绘制；墙面与光效仅为模拟，不替代实测或最终施工图。</p></section></main></body></html>
+</script></main></body></html>
